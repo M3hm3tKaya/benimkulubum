@@ -1,0 +1,30 @@
+{
+  "name": "@benimkulubum/firebase",
+  "version": "0.1.0",
+  "private": true,
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "exports": {
+    ".": "./index.ts",
+    "./config": "./config.ts",
+    "./auth": "./auth.ts",
+    "./collections": "./collections.ts",
+    "./hooks": "./hooks.ts",
+    "./storage": "./storage.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@benimkulubum/shared": "workspace:*",
+    "firebase": "^11.0.0"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "react": "^18.3.1",
+    "typescript": "^5.6.0"
+  }
+}

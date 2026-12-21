@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "BenimKulubum",
+    "slug": "benimkulubum",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "benimkulubum",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.benimkulubum.mobile"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#1B4F72"
+      },
+      "package": "com.benimkulubum.mobile"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-camera",
+      "expo-image-picker"
+    ]
+  }
+}

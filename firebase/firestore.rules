@@ -1,0 +1,34 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuth() { return request.auth != null; }
+    function userData() { return get(/databases/$(database)/documents/users/$(request.auth.uid)).data; }
+    function isAdminUser() { return isAuth() && userData().role == 'ADMIN'; }
+    function isMember(cid) { return isAuth() && userData().clubId == cid; }
+    function isAdmin(cid) { return isMember(cid) && userData().role == 'ADMIN'; }
+    function isTrainerOrAdmin(cid) { let r = userData().role; return isMember(cid) && (r == 'ADMIN' || r == 'TRAINER'); }
+    function isGroomOrAdmin(cid) { let r = userData().role; return isMember(cid) && (r == 'ADMIN' || r == 'GROOM'); }
+
+    match /users/{uid} {
+      allow read: if isAuth() && (request.auth.uid == uid || isAdminUser());
+      allow create: if isAuth() && (request.auth.uid == uid || isAdminUser());
+      allow update: if isAuth() && (request.auth.uid == uid || isAdminUser());
+      allow delete: if isAuth() && isAdminUser();
+    }
+
+    match /clubs/{cid} {
+      allow create: if isAuth();
+      allow read: if isMember(cid);
+      allow update, delete: if isAdmin(cid);
+
+      match /{sub}/{doc=**} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid);
+        allow update, delete: if isAdmin(cid) || isTrainerOrAdmin(cid);
+      }
+      match /tasks/{tid} { allow update: if isGroomOrAdmin(cid); }
+      match /feedingLogs/{lid} { allow create: if isGroomOrAdmin(cid); }
+      match /observations/{oid} { allow create: if isGroomOrAdmin(cid); }
+    }
+  }
+}
